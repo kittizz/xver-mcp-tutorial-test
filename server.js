@@ -19,5 +19,5 @@ http.createServer(async (req, res) => {
     try { const n = await visits(); if (n !== null) line = `มีคนเปิดหน้านี้แล้ว ${n} ครั้ง (เก็บใน PostgreSQL)`; }
     catch (e) { line = `ต่อฐานข้อมูลไม่ได้: ${e.code || e.message}`; }
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
-    res.end(`<!doctype html><meta charset="utf-8"><title>แอปแรกของฉัน</title><h1>แอปแรกของฉัน ออนไลน์แล้ว</h1><p>${line}</p>`);
+    res.end(`<!doctype html><meta charset="utf-8"><title>แอปแรกของฉัน</title><h1>แอปแรกของฉัน ออนไลน์แล้ว (รุ่น 2)</h1><p>${line}</p>`);
 }).listen(port, '0.0.0.0', () => console.log(`listening on ${port}`));
